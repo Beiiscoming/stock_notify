@@ -3,13 +3,18 @@
 定時抓取股價並透過 LINE Messaging API 推送到 LINE
 """
 
+import os
 import yfinance as yf
 import requests
 from datetime import datetime, timedelta
+from dotenv import load_dotenv
+
+# 載入 .env 檔案
+load_dotenv()
 
 # === LINE Messaging API 設定 ===
-CHANNEL_ACCESS_TOKEN = "rUpoHi1EG2iZdOhHduvxgT48i47gDnaXreJzNFnLmIcB0zxzQ3w1kis8GZ0Xfb8qMHeDDeW8VEpoctsue8mrFIkJ3T00Mj2GRPInYyvfv6qV2F6ZzRajzRcNIEnxVG8yvT5wVZXmVX2ue26v34sdZQdB04t89/1O/w1cDnyilFU="
-USER_ID = "Uf192f83f5e0ec6cc719417cc85b0b94c"
+CHANNEL_ACCESS_TOKEN = os.environ["LINE_CHANNEL_ACCESS_TOKEN"]
+USER_ID = os.environ["LINE_USER_ID"]
 
 # === 股票設定 ===
 STOCK_SYMBOL = "KO"  # 可口可樂
